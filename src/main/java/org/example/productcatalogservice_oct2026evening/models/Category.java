@@ -1,5 +1,6 @@
 package org.example.productcatalogservice_oct2026evening.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
@@ -19,6 +20,7 @@ public class Category extends BaseModel {
 
     @OneToMany(mappedBy = "category",fetch = FetchType.LAZY)
     @Fetch(FetchMode.SELECT)
+    @JsonBackReference
     //@BatchSize(size = 3)
     private List<Product> products;
 }
